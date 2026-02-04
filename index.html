@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProArena Esports</title>
+
+  <!-- ========== ADVANCED CSS (Embedded) ========== -->
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --card:#11162a;
+      --accent:#00e5ff;
+      --accent2:#ff9800;
+      --text:#e8ecff;
+      --muted:#9aa4ff;
+      --success:#00e676;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Roboto,Arial,sans-serif}
+
+    body{
+      background:linear-gradient(120deg,#050816,#0b0f1a 40%,#050816);
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    header{
+      padding:20px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,.6);
+      backdrop-filter:blur(10px);
+      position:sticky;top:0;z-index:10;
+    }
+
+    header h1{
+      color:var(--accent);
+      letter-spacing:2px;
+    }
+
+    nav a{
+      margin-left:20px;
+      text-decoration:none;
+      color:var(--text);
+      transition:.3s;
+    }
+    nav a:hover{color:var(--accent)}
+
+    .hero{
+      height:70vh;
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:30px;
+      padding:40px;
+      align-items:center;
+    }
+
+    .hero-text h2{
+      font-size:3rem;
+      line-height:1.2;
+    }
+
+    .hero-text span{color:var(--accent2)}
+
+    .hero-text p{
+      margin:20px 0;
+      color:var(--muted);
+      max-width:500px;
+    }
+
+    .hero img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 0 40px rgba(0,229,255,.3);
+    }
+
+    section{padding:60px 40px}
+
+    .section-title{
+      font-size:2rem;
+      margin-bottom:20px;
+      color:var(--accent);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:20px;
+      padding:25px;
+      transition:.3s;
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+    .card:hover{transform:translateY(-8px)}
+
+    .card img{
+      width:100%;
+      border-radius:15px;
+      margin-bottom:15px;
+    }
+
+    .card h3{margin-bottom:10px}
+
+    /* ===== FORMS ===== */
+    form{
+      display:grid;
+      gap:15px;
+    }
+
+    input,select,button{
+      padding:12px 15px;
+      border-radius:10px;
+      border:none;
+      outline:none;
+      font-size:1rem;
+    }
+
+    input,select{background:#1a2040;color:var(--text)}
+
+    button{
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      color:#000;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover{opacity:.9}
+
+    .success{color:var(--success);margin-top:10px}
+
+    footer{
+      text-align:center;
+      padding:20px;
+      color:var(--muted);
+      background:#050816;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PROARENA</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#tournament">Tournament</a>
+    <a href="#login">Login</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h2>Compete. <span>Dominate.</span> Win.</h2>
+    <p>Professional e-sports tournaments for BGMI & Free Fire. Join battles, show skills, win prizes.</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367f" alt="Esports" />
+</section>
+
+<!-- GAMES -->
+<section id="games">
+  <h2 class="section-title">Supported Games</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf" />
+      <h3>BGMI</h3>
+      <p>Battle Royale tournaments with custom rooms.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1627855437693-dcc0b21e55df" />
+      <h3>Free Fire</h3>
+      <p>Fast-paced survival and ranked competitions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOURNAMENT SCHEDULER -->
+<section id="tournament">
+  <h2 class="section-title">Create / Update Tournament</h2>
+  <div class="card">
+    <form id="tournamentForm">
+      <input type="text" id="tName" placeholder="Tournament Name" required />
+      <select id="game">
+        <option>BGMI</option>
+        <option>Free Fire</option>
+      </select>
+      <input type="datetime-local" id="tTime" required />
+      <button type="submit">Save Tournament</button>
+      <div id="tResult" class="success"></div>
+    </form>
+  </div>
+</section>
+
+<!-- PLAYER LOGIN (UID) -->
+<section>
+  <h2 class="section-title">Player Registration</h2>
+  <div class="card">
+    <form id="playerForm">
+      <input type="text" placeholder="Player Name" required />
+      <input type="text" placeholder="In-Game Name" required />
+      <input type="text" placeholder="UID" required />
+      <select>
+        <option>BGMI</option>
+        <option>Free Fire</option>
+      </select>
+      <button>Register</button>
+    </form>
+  </div>
+</section>
+
+<!-- AUTHENTICATION SECTION -->
+<section id="login">
+  <h2 class="section-title">Login / Sign Up</h2>
+  <div class="card">
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login with Email</button>
+    </form>
+    <br />
+    <button id="googleLogin">Login with Google</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 ProArena Esports | Built for tournaments
+</footer>
+
+<!-- ========== FIREBASE REAL LOGIN + GOOGLE LOGIN + ADMIN COMMANDS ========== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    onAuthStateChanged,
+    GoogleAuthProvider,
+    signInWithPopup
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  // 🔐 FIREBASE CONFIG (REPLACE WITH YOUR KEYS)
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // 👑 ADMIN EMAIL
+  const ADMIN_EMAIL = "admin@proarena.com";
+
+  // ❌ Hide admin section by default
+  document.getElementById("tournament").style.display = "none";
+
+  // 📧 Email Login
+  document.getElementById("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    signInWithEmailAndPassword(auth, email.value, password.value)
+      .then(() => alert("Login successful"))
+      .catch(err => alert(err.message));
+  });
+
+  // 🔵 Google Login
+  const provider = new GoogleAuthProvider();
+  document.getElementById("googleLogin").addEventListener("click", () => {
+    signInWithPopup(auth, provider)
+      .then(res => alert("Logged in as " + res.user.email))
+      .catch(err => alert(err.message));
+  });
+
+  // 🔎 Auth State Check
+  onAuthStateChanged(auth, user => {
+    if (!user) return;
+
+    if (user.email === ADMIN_EMAIL) {
+      enableAdmin();
+    } else {
+      enablePlayer();
+    }
+  });
+
+  // 👑 ADMIN MODE
+  function enableAdmin() {
+    document.getElementById("tournament").style.display = "block";
+    alert("Admin Mode Enabled 👑");
+  }
+
+  // 🎮 PLAYER MODE
+  function enablePlayer() {
+    document.getElementById("tournament").style.display = "none";
+  }
+</script>
+
+<script>
+// ===== PLAYER REGISTRATION =====
+const playerForm = document.getElementById('playerForm');
+const playerList = document.getElementById('playerList');
+
+function loadPlayers(){
+  if(!playerList) return;
+  playerList.innerHTML = '';
+  const players = JSON.parse(localStorage.getItem('players') || '[]');
+  players.forEach(p=>{
+    const li = document.createElement('li');
+    li.textContent = `${p.name} | ${p.ign} | ${p.game} | ${p.uid}`;
+    playerList.appendChild(li);
+  });
+}
+
+if(playerForm){
+  playerForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const players = JSON.parse(localStorage.getItem('players') || '[]');
+    players.push({name:pName.value,ign:ign.value,uid:uid.value,game:pGame.value});
+    localStorage.setItem('players', JSON.stringify(players));
+    alert('Registered successfully');
+    playerForm.reset();
+    loadPlayers();
+  });
+}
+
+loadPlayers();
+
+// ===== ROOM ID =====
+const saveRoom = document.getElementById('saveRoom');
+if(saveRoom){
+  saveRoom.onclick = ()=>{
+    localStorage.setItem('roomId', roomId.value);
+    roomResult.innerText = 'Room ID saved';
+  }
+}
+
+// ===== COUNTDOWN =====
+setInterval(()=>{
+  const t = JSON.parse(localStorage.getItem('tournament'));
+  if(!t || !countdown) return;
+  const diff = new Date(t.time) - new Date();
+  if(diff <= 0){ countdown.innerText = 'Tournament Started!'; }
+  else{
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor(diff%3600000/60000);
+    const s = Math.floor(diff%60000/1000);
+    countdown.innerText = `Starts in ${h}h ${m}m ${s}s`;
+  }
+  const rid = localStorage.getItem('roomId');
+  if(rid && publicRoom) publicRoom.innerText = `Room ID: ${rid}`;
+},1000);
+</script>
+</body>
+</html>
